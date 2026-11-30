@@ -32,7 +32,8 @@ if newest != VERSION:
 # A syntax is named by the primary name of the kind of thing it breaks up, in plain lower case: never a tool or a brand
 # One exception, his word of 13 November 2026 ("NSM is" the name of the syntax): a name in capitals, for NSM, written NSMnum
 # from 15 November 2026 to avoid a collision with the Natural Semantic Metalanguage (his words: "find something with no collissions").
-PRIMARY_NAME = re.compile(r"^([a-z]+( [a-z]+)*|[A-Z]{2,}|NSMnum)$")
+# A hyphenated word is still one plain word (agent-based, 30 November 2026), and an acronym is shown beside the name, never in it.
+PRIMARY_NAME = re.compile(r"^([a-z]+(-[a-z]+)*( [a-z]+(-[a-z]+)*)*|[A-Z]{2,}|NSMnum)$")
 
 games = json.loads((BGB / "games.json").read_text())
 SYNTAXES = [{
@@ -180,6 +181,25 @@ SYNTAXES.append({
     "described_entities": [],
 })
 
+# The agent-based model (ABM) syntax, adopted by Prayas on 30 November 2026 (his word: "approved"), with its acronym beside
+# its name (his words: "put acronym (ABM) next to it"). It is kept with AgentJS, his own flagship, in agentjs/builder/; its
+# builder, taali, is being built there and is not yet online.
+ABM = HERE.parent / "agentjs" / "builder"
+abm = json.loads((ABM / "abm-syntax.json").read_text())
+SYNTAXES.append({
+    "name": abm["name"],
+    "acronym": abm["acronym"],
+    "read_from": "AgentJS",
+    "slug": "agent-based-model",
+    "breaks_up": abm["breaks_up"],
+    "left_out": abm["left_out"],
+    "element_types": abm["element_types"],
+    "instances": [{"name": "AgentJS", "url": "https://prayasabhinav.github.io/AgentJS/",
+                   "what": "the JavaScript library that runs a model of this kind; its builder, taali, where a model is made by dragging one block into each slot with no code, is being built and is not yet online",
+                   "links": [("source", "https://github.com/prayasabhinav/AgentJS")]}],
+    "described_entities": [],
+})
+
 # Every element type says whether a thing of that kind needs it, so completeness can be checked by type: a thing is
 # complete when every essential type is decided, and an optional type says what deciding it does (Prayas, 19 October 2026).
 for s in SYNTAXES:
@@ -195,6 +215,7 @@ for s in SYNTAXES:
             sys.exit(f"'{s['name']}': optional element type '{t['name']}' does not say what deciding it does")
 
 e = html.escape
+label = lambda s: s['name'] + (f" ({s['acronym']})" if s.get('acronym') else '')
 STYLE = (HERE / "style.css").read_text()
 
 
@@ -286,7 +307,7 @@ for s in SYNTAXES:
     inst = "".join(f'<li><a href="{e(i["url"])}">{e(i["name"])}</a>: {e(i["what"])}{"".join(f' (<a href="{e(u)}">{e(label)}</a>)' for label, u in i["links"])}</li>' for i in s["instances"])
     ents = "".join(f'<li><a href="{e(x["url"])}">{e(x["name"])}</a></li>' for x in s["described_entities"])
     n_el = sum(len(t["elements"]) for t in s["element_types"])
-    body = f"""<h1>The {e(s['name'])} syntax</h1>
+    body = f"""<h1>The {e(label(s))} syntax</h1>
 <p class="lede">It breaks up {e(s['breaks_up'])}. It has {len(s['element_types'])} element types and {n_el} elements, and {'an' if s['name'][0] in 'aeiou' else 'a'} {e(s['name'])} described in it is one choice of elements from each type.</p>
 {f'<p>{e(s["note"])}</p>' if s.get("note") else ""}
 {('<h2>Read from</h2><ol>' + ''.join(f'<li>{e(x["author"])}, <a href="{e(x["url"])}"><i>{e(x["title"])}</i></a>, {e(x["site"])}, {("first published " + e(x["published"])) if x.get("published") else ("read " + e(x["read"]))}.</li>' for x in s["sources"].values()) + '</ol>') if s.get("sources") else ""}
@@ -300,13 +321,13 @@ for s in SYNTAXES:
     out.mkdir(parents=True, exist_ok=True)
     mark = family_mark(s)
     (out / "mark.svg").write_text(mark + "\n")
-    field = f'<a href="/{s["slug"]}/">{mark}<span class="word">{e(s["name"])}</span></a>'
-    (out / "index.html").write_text(page(f"The {s['name']} syntax · SYNTAX", body, "syntaxes", field, og=s["slug"],
-                                         description=f"The {s['name']} syntax breaks up {s['breaks_up']}.", path=f"/{s['slug']}/"))
+    field = f'<a href="/{s["slug"]}/">{mark}<span class="word">{e(label(s))}</span></a>'
+    (out / "index.html").write_text(page(f"The {label(s)} syntax · SYNTAX", body, "syntaxes", field, og=s["slug"],
+                                         description=f"The {label(s)} syntax breaks up {s['breaks_up']}.", path=f"/{s['slug']}/"))
     (HERE / "site" / f"{s['slug']}.json").write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n")
 
 rows = "".join(
-    f'<li><a href="/{s["slug"]}/">{family_mark(s)}<span class="name">{e(s["name"])}</span>'
+    f'<li><a href="/{s["slug"]}/">{family_mark(s)}<span class="name">{e(label(s))}</span>'
     f'<span class="what">{len(s["element_types"])} element types · {sum(len(t["elements"]) for t in s["element_types"])} elements · ' +
     (f'instance: {", ".join(e(i["name"]) for i in s["instances"])}' if s["instances"] else f'described in it: {", ".join(e(x["name"]) for x in s["described_entities"])}') + '</span></a></li>'
     for s in SYNTAXES)

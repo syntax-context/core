@@ -2,6 +2,14 @@
 
 What changed in SYNTAX, newest first. The version is in `VERSION` and shown on every page; `build.py` stops if `VERSION` and the newest entry here disagree. To add an entry: raise `VERSION` (the middle number for something people can use, the last for a fix), add a section at the top with the same number and the date, and build.
 
+## 0.28.0 — 30 November 2026
+
+- A ninth syntax, **agent-based model (ABM)**, adopted by Prayas the same day (his word: *"approved"*), with its acronym beside its name (his words: *"put acronym (ABM) next to it"*): 11 element types (space, edges, kinds of agent, noticing, moving, connections, rule, turns, watching, ending, chance) and 39 elements. It is read from AgentJS, his own flagship, where it is kept (`agentjs/builder/abm-syntax.json`). Its instance is AgentJS, the library that runs such a model; its builder, taali, is being built and is not yet online. A syntax's name may now be a hyphenated word, and an acronym is shown beside a name, never in it.
+
+## 0.27.0 — 25 November 2026
+
+- The intelligence syntax has a ninth element type, **observation**, first in its order: whose intelligence was watched for an idea of intelligence, and how (his words: *"jaisa should get a new box - observation. witnessing intelligence is an imp step"*). It is essential and takes one or more blocks: *watching plants*, *watching animals*, *observing oneself* and *seeing what is there*, read from the Museum page *Observation*, and *observing without expectation*, which jaisa's reader had put under *input* the same morning. Its family mark has a ninth row. It has no methods yet. jaisa 0.11.0 shows it as its first slot.
+
 ## 0.26.0 — 18 November 2026
 
 - NSMnum's page links the ungli skill for Claude Code, beside the builder: it answers from my records on ungli and NSMnum and, given a task, asks one question at a time until the task is broken into NSMnum steps (his words: *"release it in ungli repo on gh and on nsmnum and ungli page"*).

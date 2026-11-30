@@ -4,7 +4,7 @@
  "slug": "intelligence",
  "breaks_up": "an intelligence, by where its keys come from, whom it seems intelligent to, and how much of a person's story it is given",
  "left_out": "Whether anything is really intelligent: the pages say nothing is, there is only seeming, so the syntax has no element for real intelligence. A stake in the matter, which the Intelligence page leaves as a question (how activities can seem intelligent without having a stake in it). Feeling, consciousness and any measure or score of how intelligent a thing is. What a gated language would be made of, which Context imagines and does not say. And who holds an intelligence: a model or code is a thing, held as a tool a person set up, never a person.",
- "note": "Read on 14 November 2026 from three pages of the Museum of Vestigial Desire's Intelligence section (Intelligence, Poetry and Context), from Split-Domain Cognition's canon and from Koher's positions; each element read from them carries its passage, word for word. Each type also has methods by which an intelligence is made that way, each shown possible by a peer-reviewed paper found through Consensus and checked through find-research-papers and Crossref. The reading and the choice of methods are Claude's, a proposal until Prayas adopts them.",
+ "note": "Read on 14 November 2026 from three pages of the Museum of Vestigial Desire's Intelligence section (Intelligence, Poetry and Context), from Split-Domain Cognition's canon and from Koher's positions; each element read from them carries its passage, word for word. Each type also has methods by which an intelligence is made that way, each shown possible by a peer-reviewed paper found through Consensus and checked through find-research-papers and Crossref. The reading and the choice of methods are Claude's, a proposal until Prayas adopts them. The type observation was added on 25 November 2026 at Prayas's word (\"jaisa should get a new box - observation. witnessing intelligence is an imp step\"); its elements are read from the Museum page Observation, one of them (observing without expectation) moved there from input, where jaisa's reader had put it, and it has no methods yet.",
  "sources": {
   "intelligence": {
    "author": "Prayas Abhinav",
@@ -82,9 +82,71 @@
    "site": "Museum of Vestigial Desire",
    "url": "https://museumofvestigialdesire.net/intelligence/semantics",
    "published": "16 November 2026"
+  },
+  "observation": {
+   "author": "Prayas Abhinav",
+   "title": "Observation",
+   "site": "Museum of Vestigial Desire",
+   "url": "https://museumofvestigialdesire.net/intelligence/observation",
+   "published": "25 November 2026"
+  },
+  "creativity": {
+   "author": "Prayas Abhinav",
+   "title": "Creativity",
+   "site": "Museum of Vestigial Desire",
+   "url": "https://museumofvestigialdesire.net/intelligence/creativity",
+   "published": "29 November 2026"
   }
  },
  "element_types": [
+  {
+   "name": "observation",
+   "holds": "several",
+   "need": "essential",
+   "description": "Whose intelligence was watched for it, and how it was watched. Every artificial intelligence mimics how nature already works, so witnessing intelligence is an important step in making one.",
+   "elements": [
+    {
+     "name": "watching plants",
+     "description": "plants are watched to learn how they think, if they do",
+     "gives": "it takes its idea of intelligence partly from plants",
+     "page": "observation",
+     "quote": "We do not know how plants think, if they do. We need to observe them constantly and try to figure out.",
+     "read": "25 November 2026, read by Claude, unreviewed"
+    },
+    {
+     "name": "watching animals",
+     "description": "animals are watched to learn why they are intelligent, when they are",
+     "gives": "it takes its idea of intelligence partly from animals",
+     "page": "observation",
+     "quote": "We might not know why animals are intelligent, when they are. We need to observe them whenever we can, maybe.",
+     "read": "25 November 2026, read by Claude, unreviewed"
+    },
+    {
+     "name": "observing oneself",
+     "description": "the people making it watch their own intelligence",
+     "gives": "it takes its idea of intelligence partly from people themselves",
+     "page": "observation",
+     "quote": "We are also natural and observing oneself is a valid action too.",
+     "read": "25 November 2026, read by Claude, unreviewed"
+    },
+    {
+     "name": "seeing what is there",
+     "description": "what is watched is taken as it is seen, before it is interpreted",
+     "gives": "its observations can be argued about as things seen",
+     "page": "observation",
+     "quote": "To observe can simply mean to see what is there.",
+     "read": "25 November 2026, read by Claude, unreviewed"
+    },
+    {
+     "name": "observing without expectation",
+     "description": "the world is watched with no clear expectation of finding anything",
+     "gives": "it takes in what is there to see, including what is not easy to believe",
+     "page": "observation",
+     "quote": "Observation itself needs to happen without any clear expectation of finding anything. We have to be ok with observing what we can't believe to be true easily.",
+     "read": "25 November 2026, read by jaisa, unreviewed"
+    }
+   ]
+  },
   {
    "name": "keys",
    "holds": "one",
@@ -177,6 +239,14 @@
       "title": "Turing-like tests for language and vision demonstrate a narrowing gap between humans and AI",
       "what": "72,191 Turing-like tests in language and vision with 1,916 human judges and 10 AI judges; simple AI judges told AI from human better than people did."
      }
+    },
+    {
+     "name": "anyone who converses",
+     "description": "being considered a person depends on anyone at all being able to converse with it",
+     "gives": "it is open to conversation with anyone at all, including someone who refutes its claims",
+     "page": "creativity",
+     "quote": "It means that to be considered a person, anyone at all should be able to converse with you.",
+     "read": "29 November 2026, read by jaisa, unreviewed"
     }
    ]
   },
@@ -332,6 +402,14 @@
       "title": "GNN-RAG: Graph Neural Retrieval for Efficient Large Language Model Reasoning on Knowledge Graphs",
       "what": "a small graph network finds the paths connecting a question's entities in a knowledge graph and hands them to a language model as context; it matched or beat GPT-4 with a 7-billion-parameter model."
      }
+    },
+    {
+     "name": "makes lateral connections",
+     "description": "it makes sideways connections of the kind humour expects, which expand the context",
+     "gives": "it connects things laterally, as humour expects",
+     "page": "creativity",
+     "quote": "So, lateral connections — the kind that humour expects — have a core role to play in the idea of intelligence.",
+     "read": "29 November 2026, read by jaisa, unreviewed"
     }
    ]
   },
@@ -413,6 +491,22 @@
      "page": "semantics",
      "quote": "In the disconnected form, the current capacities to read cues, hints and gestures are the only ways available to break out and try to connect.",
      "read": "16 November 2026, read by jaisa, unreviewed"
+    },
+    {
+     "name": "stays uncertain",
+     "description": "what it receives is held as uncertain, which the text sets apart from being certain of its uncertainty",
+     "gives": "it holds what it takes in without being sure that it knows",
+     "page": "observation",
+     "quote": "Today AI is unnatural because we have not figured a way to make it uncertain.",
+     "read": "25 November 2026, read by jaisa, unreviewed"
+    },
+    {
+     "name": "receives without understanding",
+     "description": "not understanding what arrives counts as a way of receiving it, which leaves the matter unclosed",
+     "gives": "it can receive something without understanding it, and so without closing it",
+     "page": "creativity",
+     "quote": "Understanding is a way of receiving, and not understanding is another.",
+     "read": "29 November 2026, read by jaisa, unreviewed"
     }
    ]
   },

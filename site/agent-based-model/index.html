@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The agent-based model (ABM) syntax · SYNTAX</title>
+<meta name="description" content="The agent-based model (ABM) syntax breaks up an agent-based model (ABM): many agents, each following simple rules of its own, in a shared space, step after step, so that something no single agent was told to make (clusters, a spread, an agreement) can be watched as it appears.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SYNTAX">
+<meta property="og:title" content="The agent-based model (ABM) syntax · SYNTAX">
+<meta property="og:description" content="The agent-based model (ABM) syntax breaks up an agent-based model (ABM): many agents, each following simple rules of its own, in a shared space, step after step, so that something no single agent was told to make (clusters, a spread, an agreement) can be watched as it appears.">
+<meta property="og:url" content="https://syntax.prayasabhinav.net/agent-based-model/">
+<meta property="og:image" content="https://syntax.prayasabhinav.net/og/agent-based-model.png?v=0.28.0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The agent-based model (ABM) syntax · SYNTAX: its mark beside its name">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://syntax.prayasabhinav.net/agent-based-model/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* SYNTAX — frontend-design-prayas-plain: the fixed tokens, Mukta only, served from /fonts with no request to Google.
+   Two zones: the field (the mark alone on the night) and the sheet (everything read). */
+@font-face { font-family: "Mukta"; font-weight: 400; font-display: swap; src: url(/fonts/mukta-400.woff2) format("woff2"); }
+@font-face { font-family: "Mukta"; font-weight: 600; font-display: swap; src: url(/fonts/mukta-600.woff2) format("woff2"); }
+@font-face { font-family: "Mukta"; font-weight: 800; font-display: swap; src: url(/fonts/mukta-800.woff2) format("woff2"); }
+
+:root {
+  --ground: #0a1428; --deep: #12213f; --cobalt: #1848c0; --cobalt-2: #3a6ae0; --mist: #9fb3e0;
+  --sheet: #f8f4ec; --ink: #0a1428; --warm: #e8a53a; --radius: 6px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.6 "Mukta", "Noto Sans", "Segoe UI", sans-serif; }
+
+.page { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); min-height: 100vh; }
+.field { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 24px; padding: 48px 24px; color: var(--mist); }
+.field a { color: inherit; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.field svg { width: min(16rem, 60%); max-height: 56vh; height: auto; display: block; }
+.field .v a { display: inline; color: inherit; }
+.field .word { font-weight: 800; font-size: 48px; line-height: 1; letter-spacing: 0.08em; color: var(--sheet); }
+.field .v { font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+
+.sheet { background: var(--sheet); margin: 24px 24px 24px 0; border-radius: var(--radius); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); padding: 48px; }
+main, footer { max-width: 46rem; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 48px; }
+.nav a { font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-decoration: none; background: var(--mist); padding: 8px 16px; border-radius: var(--radius); }
+.nav a:hover, .nav a:focus-visible { background: var(--cobalt); color: var(--sheet); }
+.nav a[aria-current="page"] { background: var(--ink); color: var(--sheet); }
+main > * + * { margin-top: 16px; }
+h1 { font-weight: 800; font-size: 48px; line-height: 1.1; margin: 0; }
+h2 { font-weight: 800; font-size: 32px; line-height: 1.2; margin: 48px 0 0; }
+h3 { font-weight: 800; font-size: 22px; line-height: 1.3; margin: 32px 0 0; }
+p { margin: 0; }
+.note > * + * { margin-top: 1.1em; }   /* a note: a blank line in the editor is a gap here (13 November 2026, his screenshot: "there is no blank line in post after figure") */
+.lede { font-size: 22px; line-height: 1.5; }
+.label, .holds { font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+.holds { color: var(--cobalt); margin-left: 8px; vertical-align: middle; }
+.aside { font-size: 14px; }
+a { color: var(--cobalt); text-underline-offset: 3px; }
+
+dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 24px; margin: 16px 0 0; }
+dt { font-weight: 600; }
+dd { margin: 0; }
+
+/* A syntax on the index, and a type on its page: flat blocks of the deep tone, never a coloured rule */
+.syntaxes { list-style: none; padding: 0; display: grid; gap: 16px; }
+.syntaxes a { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; align-items: center; background: var(--ink); color: var(--sheet); border-radius: var(--radius); padding: 24px; text-decoration: none; }
+.syntaxes svg { grid-row: span 2; width: 48px; height: 64px; display: block; }
+.syntaxes .name { display: block; font-weight: 800; font-size: 32px; line-height: 1.2; }
+.syntaxes .what { display: block; font-size: 14px; color: var(--mist); font-variant-numeric: tabular-nums; }
+.syntaxes a:hover, .syntaxes a:focus-visible { background: var(--cobalt); }
+.syntaxes a:hover .what, .syntaxes a:focus-visible .what { color: var(--sheet); }
+
+.syntaxes.notes a { grid-template-columns: minmax(0, 1fr); }
+.syntaxes.notes .name { font-size: 24px; }
+main img { max-width: 100%; height: auto; border-radius: var(--radius); }
+blockquote { margin: 16px 0; padding-left: 16px; border-left: 3px solid var(--cobalt); }
+.type { margin-top: 32px; }
+.type h3 { margin: 0; }
+.type .aside { margin-top: 8px; font-size: 17px; }
+
+.entities { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.entities a { display: block; background: var(--ink); color: var(--sheet); border-radius: var(--radius); padding: 4px 12px; font-size: 14px; text-decoration: none; }
+.entities a:hover, .entities a:focus-visible { background: var(--cobalt); }
+
+footer { margin-top: 48px; font-size: 14px; }
+
+@media (max-width: 900px) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .field { position: static; height: auto; padding: 32px 16px 24px; }
+  .field a { flex-direction: row; gap: 16px; }
+  .field svg { width: auto; height: 48px; }
+  .field .word { font-size: 32px; }
+  .sheet { margin: 0 16px 16px; padding: 24px; }
+  .nav { margin-bottom: 32px; }
+  h1 { font-size: 32px; }
+  h2 { font-size: 22px; margin-top: 32px; }
+  .lede { font-size: 17px; }
+  dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  dd { margin-bottom: 8px; }
+}
+.shown { display: block; font-size: .86em; opacity: .75; margin-top: 2px; }
+.shown a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="field"><a href="/agent-based-model/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 440" role="img" aria-label="The agent-based model syntax"><title>The agent-based model syntax: 11 element types, one element chosen from each</title><rect width="120" height="440" rx="6" fill="#0a1428"/><rect x="4" y="4" width="32" height="32" rx="3" fill="#12213f"/><rect x="44" y="4" width="32" height="32" rx="3" fill="#1848c0"/><rect x="84" y="4" width="32" height="32" rx="3" fill="#12213f"/><rect x="4" y="44" width="32" height="32" rx="3" fill="#1848c0"/><rect x="44" y="44" width="32" height="32" rx="3" fill="#12213f"/><rect x="84" y="44" width="32" height="32" rx="3" fill="#12213f"/><rect x="4" y="84" width="32" height="32" rx="3" fill="#1848c0"/><rect x="44" y="84" width="32" height="32" rx="3" fill="#12213f"/><rect x="84" y="84" width="32" height="32" rx="3" fill="#12213f"/><rect x="4" y="124" width="32" height="32" rx="3" fill="#1848c0"/><rect x="44" y="124" width="32" height="32" rx="3" fill="#12213f"/><rect x="84" y="124" width="32" height="32" rx="3" fill="#12213f"/><rect x="4" y="164" width="32" height="32" rx="3" fill="#1848c0"/><rect x="44" y="164" width="32" height="32" rx="3" fill="#12213f"/><rect x="84" y="164" width="32" height="32" rx="3" fill="#12213f"/><rect x="4" y="204" width="32" height="32" rx="3" fill="#12213f"/><rect x="44" y="204" width="32" height="32" rx="3" fill="#1848c0"/><rect x="84" y="204" width="32" height="32" rx="3" fill="#12213f"/><rect x="4" y="244" width="32" height="32" rx="3" fill="#12213f"/><rect x="44" y="244" width="32" height="32" rx="3" fill="#1848c0"/><rect x="84" y="244" width="32" height="32" rx="3" fill="#12213f"/><rect x="4" y="284" width="32" height="32" rx="3" fill="#12213f"/><rect x="44" y="284" width="32" height="32" rx="3" fill="#1848c0"/><rect x="84" y="284" width="32" height="32" rx="3" fill="#12213f"/><rect x="4" y="324" width="32" height="32" rx="3" fill="#12213f"/><rect x="44" y="324" width="32" height="32" rx="3" fill="#1848c0"/><rect x="84" y="324" width="32" height="32" rx="3" fill="#12213f"/><rect x="4" y="364" width="32" height="32" rx="3" fill="#12213f"/><rect x="44" y="364" width="32" height="32" rx="3" fill="#1848c0"/><rect x="84" y="364" width="32" height="32" rx="3" fill="#12213f"/><rect x="4" y="404" width="32" height="32" rx="3" fill="#e8a53a"/><rect x="44" y="404" width="32" height="32" rx="3" fill="#12213f"/><rect x="84" y="404" width="32" height="32" rx="3" fill="#12213f"/></svg><span class="word">agent-based model (ABM)</span></a><span class="v"><a href="/">SYNTAX</a> · Version 0.28.0</span></div>
+<div class="sheet">
+<nav class="nav"><a href="/">Home</a><a href="/syntaxes/" aria-current="page">Syntaxes</a><a href="/notes/">Notes</a></nav>
+<main><h1>The agent-based model (ABM) syntax</h1>
+<p class="lede">It breaks up an agent-based model (ABM): many agents, each following simple rules of its own, in a shared space, step after step, so that something no single agent was told to make (clusters, a spread, an agreement) can be watched as it appears. It has 11 element types and 39 elements, and an agent-based model described in it is one choice of elements from each type.</p>
+
+
+<h2>Instances</h2><ul><li><a href="https://prayasabhinav.github.io/AgentJS/">AgentJS</a>: the JavaScript library that runs a model of this kind; its builder, taali, where a model is made by dragging one block into each slot with no code, is being built and is not yet online (<a href="https://github.com/prayasabhinav/AgentJS">source</a>)</li></ul>
+<h2>Element types and elements</h2><section class="type"><h3>space <span class="holds">holds one</span> <span class="holds">essential</span></h3>
+<p class="aside">Where the agents are.</p>
+<dl><dt>a grid of cells</dt><dd>each agent sits in one cell</dd><dt>an open plane</dt><dd>agents stand anywhere and move by any amount</dd><dt>connections only</dt><dd>no positions; agents are linked to some others and only those matter</dd></dl></section><section class="type"><h3>edges <span class="holds">holds one</span> <span class="holds">optional</span></h3>
+<p class="aside">The border of the space. Optional: says what happens to an agent that reaches the border</p>
+<dl><dt>wrap round</dt><dd>off one side, on at the other</dd><dt>bounce back</dt><dd>an agent at the border turns back</dd><dt>fall out</dt><dd>an agent at the border leaves the model</dd></dl></section><section class="type"><h3>kinds of agent <span class="holds">holds one or more</span> <span class="holds">essential</span></h3>
+<p class="aside">The groups of agents, each with a name, a count and starting numbers set with sliders.</p>
+<dl><dt>one kind</dt><dd>every agent the same, told apart only by its own numbers</dd><dt>two kinds</dt><dd>two groups, shown in two colours</dd><dt>several kinds</dt><dd>up to five groups</dd></dl></section><section class="type"><h3>noticing <span class="holds">holds one</span> <span class="holds">essential</span></h3>
+<p class="aside">Who counts as a neighbour.</p>
+<dl><dt>the eight cells around</dt><dd>on a grid, the cells touching at sides and corners</dd><dt>the four cells around</dt><dd>on a grid, the cells touching at sides</dd><dt>anyone within a distance</dt><dd>on a plane, every agent nearer than a set distance</dd><dt>those it is connected to</dt><dd>the agents it is linked to</dd></dl></section><section class="type"><h3>moving <span class="holds">holds one for each kind</span> <span class="holds">optional</span></h3>
+<p class="aside">How an agent changes place. Optional: whether and how an agent changes place</p>
+<dl><dt>stays put</dt><dd>never moves</dd><dt>wanders</dt><dd>a small push in a random direction each step</dd><dt>moves to an empty cell when unhappy</dt><dd>moves when its rule says it is unhappy</dd><dt>goes towards a place</dt><dd>heads for a point it is given</dd><dt>keeps away from others</dt><dd>moves away from the agents nearest it</dd></dl></section><section class="type"><h3>connections <span class="holds">holds one</span> <span class="holds">optional</span></h3>
+<p class="aside">How agents are linked. Optional: who is linked to whom, when the space has connections</p>
+<dl><dt>a ring</dt><dd>each linked to the next few round a circle</dd><dt>at random</dt><dd>each pair linked with a set chance</dd><dt>to the nearest</dt><dd>each linked to the few nearest it</dd></dl></section><section class="type"><h3>rule <span class="holds">holds one or more</span> <span class="holds">essential</span></h3>
+<p class="aside">What an agent does with what it notices.</p>
+<dl><dt>too few like me, so I move</dt><dd>the share of neighbours of its own kind is below a threshold, so it moves</dd><dt>copy the majority</dt><dd>takes the state most of its neighbours have</dd><dt>meet halfway</dt><dd>moves its opinion towards neighbours whose opinion is within a tolerance</dd><dt>pass it on</dt><dd>a neighbour in a state passes it on with a set chance</dd><dt>rest when tired</dt><dd>a simple tree of conditions and actions</dd><dt>a small model chooses</dt><dd>an NSMnum picks the action from a list written in advance, or none, and code runs it; trained only on the student&#x27;s own keys</dd></dl></section><section class="type"><h3>turns <span class="holds">holds one</span> <span class="holds">essential</span></h3>
+<p class="aside">The order in which agents act within a step.</p>
+<dl><dt>one by one, in a new random order each step</dt><dd>one by one, in a new random order each step</dd><dt>one by one, in the same order each step</dt><dd>one by one, in the same order each step</dd><dt>all at once</dt><dd>every agent decides from the same picture of the step before</dd></dl></section><section class="type"><h3>watching <span class="holds">holds one or more</span> <span class="holds">essential</span></h3>
+<p class="aside">What the student looks at while it runs.</p>
+<dl><dt>the picture</dt><dd>the space drawn each step</dd><dt>a count of each kind over time</dt><dd>a line for each kind</dd><dt>how mixed the neighbourhoods are</dt><dd>the share of like neighbours, on average</dd><dt>how far opinions are spread</dt><dd>the gap between the highest and lowest opinion</dd></dl></section><section class="type"><h3>ending <span class="holds">holds one</span> <span class="holds">optional</span></h3>
+<p class="aside">When a run stops. Optional: when a run stops by itself</p>
+<dl><dt>runs until stopped</dt><dd>runs until stopped</dd><dt>stops after a number of steps</dt><dd>stops after a number of steps</dd><dt>stops when nothing changes</dt><dd>stops when nothing changes</dd></dl></section><section class="type"><h3>chance <span class="holds">holds one</span> <span class="holds">optional</span></h3>
+<p class="aside">Whether two runs come out the same. Optional: whether two runs come out the same</p>
+<dl><dt>the same each run</dt><dd>a seed the student can change</dd><dt>different each run</dt><dd>different each run</dd></dl></section>
+<h2>Left out</h2><p>Models made of equations about whole groups, with no single agent acting (rates of flow between stocks); one agent alone; agents that talk or write in sentences, and any model under an agent that writes text; fitting a model to real data. A model that needs code a block cannot say is outside the builder, though AgentJS itself still runs it.</p>
+<h2>Described in it</h2><p>Nothing is described in it yet.</p>
+
+<p class="aside">The syntax as data: <a href="/agent-based-model.json">agent-based-model.json</a>. It is read from AgentJS each time this site is built, so the two never differ.</p></main>
+<footer><p>SYNTAX is a project of <a href="https://prayasabhinav.net">Prayas Abhinav</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with its source at <a href="https://github.com/syntax-context/core">github.com/syntax-context/core</a>. No analytics and no counters. Set in Mukta by Ek Type (<a href="/fonts/OFL.txt">SIL Open Font License</a>).</p></footer>
+</div>
+</div>
+</body>
+</html>

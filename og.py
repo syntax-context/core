@@ -49,7 +49,7 @@ cards = {"home": card(build.MARK, "Kinds of things, broken into parts", "SYNTAX"
                       f"{len(build.SYNTAXES)} syntaxes, each one kind of thing broken into element types and elements")}
 for s in build.SYNTAXES:
     n_el = sum(len(t["elements"]) for t in s["element_types"])
-    cards[s["slug"]] = card(build.family_mark(s), "a syntax", s["name"],
+    cards[s["slug"]] = card(build.family_mark(s), "a syntax", build.label(s),
                             ("NSMnum (Narrow Small Model [numerating]) · " if s["slug"] == "nsmnum" else "") + f"{len(s['element_types'])} element types and {n_el} elements")
 # ungli, the builder on the NSMnum syntax, has its own host and its own mark; it has its own preview.
 cards["ungli"] = card((HERE / "projects" / "ungli" / "brand" / "ungli-mark.svg").read_text(), "ungli rakhna · on the exact spot", "ungli",
