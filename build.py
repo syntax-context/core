@@ -182,9 +182,9 @@ SYNTAXES.append({
 })
 
 # The agent-based model (ABM) syntax, adopted by Prayas on 30 November 2026 (his word: "approved"), with its acronym beside
-# its name (his words: "put acronym (ABM) next to it"). It is kept with AgentJS, his own flagship, in agentjs/builder/; its
+# its name (his words: "put acronym (ABM) next to it"). It is kept with its builder, taali, inside the AgentJS repository (agentjs/AgentJS/taali/, from 30 November 2026); its
 # builder, taali, is at taali.syntax.prayasabhinav.net (deployed 30 November 2026 on his word).
-ABM = HERE.parent / "agentjs" / "builder"
+ABM = HERE.parent / "agentjs" / "AgentJS" / "taali"
 abm = json.loads((ABM / "abm-syntax.json").read_text())
 SYNTAXES.append({
     "name": abm["name"],
