@@ -2,6 +2,10 @@
 
 What changed in SYNTAX, newest first. The version is in `VERSION` and shown on every page; `build.py` stops if `VERSION` and the newest entry here disagree. To add an entry: raise `VERSION` (the middle number for something people can use, the last for a fix), add a section at the top with the same number and the date, and build.
 
+## 0.29.0 — 30 November 2026
+
+- The agent-based model (ABM) syntax has its builder online: **taali**, at https://taali.syntax.prayasabhinav.net, where a model is made by dragging blocks, with no code typed, and kept as JSON, YAML, a web page or plain JavaScript. AgentJS stays listed as the library it runs on.
+
 ## 0.28.0 — 30 November 2026
 
 - A ninth syntax, **agent-based model (ABM)**, adopted by Prayas the same day (his word: *"approved"*), with its acronym beside its name (his words: *"put acronym (ABM) next to it"*): 11 element types (space, edges, kinds of agent, noticing, moving, connections, rule, turns, watching, ending, chance) and 39 elements. It is read from AgentJS, his own flagship, where it is kept (`agentjs/builder/abm-syntax.json`). Its instance is AgentJS, the library that runs such a model; its builder, taali, is being built and is not yet online. A syntax's name may now be a hyphenated word, and an acronym is shown beside a name, never in it.

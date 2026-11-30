@@ -71,7 +71,7 @@ The table below is written by `build.py` from the same list the site is built fr
 | <img src="site/nsmnum/mark.svg" height="40" alt="the NSMnum mark"> | [**NSMnum**](https://syntax.prayasabhinav.net/nsmnum/) | 12 | 87 | ungli | ungli | [`nsmnum.json`](https://syntax.prayasabhinav.net/nsmnum.json) |
 | <img src="site/band/mark.svg" height="40" alt="the band mark"> | [**band**](https://syntax.prayasabhinav.net/band/) | 7 | 21 | Bairang |  | [`band.json`](https://syntax.prayasabhinav.net/band.json) |
 | <img src="site/intelligence/mark.svg" height="40" alt="the intelligence mark"> | [**intelligence**](https://syntax.prayasabhinav.net/intelligence/) | 9 | 55 | the Museum of Vestigial Desire's Intelligence section, Split-Domain Cognition and Koher | jaisa | [`intelligence.json`](https://syntax.prayasabhinav.net/intelligence.json) |
-| <img src="site/agent-based-model/mark.svg" height="40" alt="the agent-based model mark"> | [**agent-based model**](https://syntax.prayasabhinav.net/agent-based-model/) | 11 | 39 | AgentJS | AgentJS | [`agent-based-model.json`](https://syntax.prayasabhinav.net/agent-based-model.json) |
+| <img src="site/agent-based-model/mark.svg" height="40" alt="the agent-based model mark"> | [**agent-based model**](https://syntax.prayasabhinav.net/agent-based-model/) | 11 | 39 | AgentJS | taali; AgentJS | [`agent-based-model.json`](https://syntax.prayasabhinav.net/agent-based-model.json) |
 <!-- syntaxes:end -->
 
 Each syntax is read from the project that holds it. Where a syntax lives in one project and SYNTAX copies it, the two drift; here the build reads the instance's own file every time, so the site and the instance cannot say different things.

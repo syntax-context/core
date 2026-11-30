@@ -297,9 +297,15 @@
  ],
  "instances": [
   {
+   "name": "taali",
+   "url": "https://taali.syntax.prayasabhinav.net",
+   "what": "a builder: make an agent-based model by dragging one block into each slot, set its numbers with sliders and watch it run, with no code typed; save it as JSON or YAML, or as a web page and plain JavaScript to keep. Its name is from taali ek haath se nahi bajti, a clap does not ring from one hand",
+   "links": []
+  },
+  {
    "name": "AgentJS",
    "url": "https://prayasabhinav.github.io/AgentJS/",
-   "what": "the JavaScript library that runs a model of this kind; its builder, taali, where a model is made by dragging one block into each slot with no code, is being built and is not yet online",
+   "what": "the JavaScript library a model of this kind runs on, in taali and in the code taali writes",
    "links": [
     [
      "source",

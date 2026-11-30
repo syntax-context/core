@@ -183,7 +183,7 @@ SYNTAXES.append({
 
 # The agent-based model (ABM) syntax, adopted by Prayas on 30 November 2026 (his word: "approved"), with its acronym beside
 # its name (his words: "put acronym (ABM) next to it"). It is kept with AgentJS, his own flagship, in agentjs/builder/; its
-# builder, taali, is being built there and is not yet online.
+# builder, taali, is at taali.syntax.prayasabhinav.net (deployed 30 November 2026 on his word).
 ABM = HERE.parent / "agentjs" / "builder"
 abm = json.loads((ABM / "abm-syntax.json").read_text())
 SYNTAXES.append({
@@ -194,8 +194,11 @@ SYNTAXES.append({
     "breaks_up": abm["breaks_up"],
     "left_out": abm["left_out"],
     "element_types": abm["element_types"],
-    "instances": [{"name": "AgentJS", "url": "https://prayasabhinav.github.io/AgentJS/",
-                   "what": "the JavaScript library that runs a model of this kind; its builder, taali, where a model is made by dragging one block into each slot with no code, is being built and is not yet online",
+    "instances": [{"name": "taali", "url": "https://taali.syntax.prayasabhinav.net",
+                   "what": "a builder: make an agent-based model by dragging one block into each slot, set its numbers with sliders and watch it run, with no code typed; save it as JSON or YAML, or as a web page and plain JavaScript to keep. Its name is from taali ek haath se nahi bajti, a clap does not ring from one hand",
+                   "links": []},
+                  {"name": "AgentJS", "url": "https://prayasabhinav.github.io/AgentJS/",
+                   "what": "the JavaScript library a model of this kind runs on, in taali and in the code taali writes",
                    "links": [("source", "https://github.com/prayasabhinav/AgentJS")]}],
     "described_entities": [],
 })
