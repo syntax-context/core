@@ -2,6 +2,10 @@
 
 What changed in SYNTAX, newest first. The version is in `VERSION` and shown on every page; `build.py` stops if `VERSION` and the newest entry here disagree. To add an entry: raise `VERSION` (the middle number for something people can use, the last for a fix), add a section at the top with the same number and the date, and build.
 
+## 0.30.0 — 1 December 2026
+
+- NSMnum's page links **ek-ungli**, at https://ek-ungli.syntax.prayasabhinav.net, beside ungli (his words: *"link ek-ungli from nsmnum syntax page"*): a variant of ungli for one model, where a person lays out one NSMnum from blocks, keys their own texts on a blind sheet, trains it in the page from nothing, and downloads it once it agrees with keys it was not trained on.
+
 ## 0.29.0 — 30 November 2026
 
 - The agent-based model (ABM) syntax has its builder online: **taali**, at https://taali.syntax.prayasabhinav.net, where a model is made by dragging blocks, with no code typed, and kept as JSON, YAML, a web page or plain JavaScript. AgentJS stays listed as the library it runs on.

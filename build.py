@@ -138,7 +138,10 @@ SYNTAXES.append({
     "element_types": small["element_types"],
     "instances": [{"name": "ungli", "url": "https://ungli.syntax.prayasabhinav.net",
                    "what": "a builder: design a task as steps of NSMnum (Narrow Small Models [numerating]) and plain code, and read beside each model what the nearest models already built were measured to do and what their records say to check. Its name is from ungli rakhna, to put a finger on the exact spot, which is all a model here does",
-                   "links": [("the ungli skill for Claude Code", "https://github.com/koherarchitecture/ungli#the-ungli-skill-for-claude-code")]}],
+                   "links": [("the ungli skill for Claude Code", "https://github.com/koherarchitecture/ungli#the-ungli-skill-for-claude-code")]},
+                  {"name": "ek-ungli", "url": "https://ek-ungli.syntax.prayasabhinav.net",
+                   "what": "a variant of ungli for one model (Prayas, 1 December 2026: \"link ek-ungli from nsmnum syntax page\"): lay out one NSMnum from blocks, key your own texts on a blind sheet, train it in the page from nothing, and download it once it agrees with keys it was not trained on",
+                   "links": []}],
     "described_entities": [{"name": m["name"], "url": f"https://ungli.syntax.prayasabhinav.net/#{m['slug']}"} for m in MODELS if m.get("listed", True)],
     # small tasks from ordinary work, none built, read from ungli's own file (his words, 15 November 2026: "Put examples of
     # small tasks on syntax site and ungli"); each opens in ungli at #task/<slug>
